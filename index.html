@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sama ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --primary-pink: #ff85a2;
+            --text-dark: #2d3436;
+            --accent-gold: #d4af37;
+        }
+
+        body {
+            margin: 0; padding: 0; display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; background: #fff5f7; font-family: 'Georgia', serif;
+            overflow: hidden; text-align: center;
+        }
+
+        .container { width: 90%; max-width: 650px; position: relative; }
+
+        /* --- Cake Section --- */
+        #cake-section { transition: all 0.8s ease; opacity: 1; }
+        h1.main-title { color: var(--primary-pink); font-size: 3rem; margin-bottom: 5px; }
+        .date-text { color: var(--accent-gold); letter-spacing: 3px; font-weight: bold; display: block; margin-bottom: 30px; }
+
+        .cake { position: relative; width: 180px; height: 120px; margin: 40px auto; cursor: pointer; transition: transform 0.3s; }
+        .cake:hover { transform: scale(1.05); }
+        .layer { width: 180px; height: 60px; background: #ff85a2; border-radius: 10px; position: absolute; bottom: 0; }
+        .layer-top { bottom: 60px; background: #ffb1c1; height: 40px; width: 160px; left: 10px; }
+        .candle { width: 10px; height: 40px; background: #ffd43b; position: absolute; top: -30px; left: 85px; border-radius: 5px; }
+        .flame {
+            width: 15px; height: 25px; background: #ff922b; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: absolute; top: -25px; left: -2.5px; animation: flicker 0.5s infinite alternate;
+            box-shadow: 0 0 15px orange;
+        }
+        @keyframes flicker { 0% {transform: scale(1);} 100% {transform: scale(1.2);} }
+
+        /* --- Message Section --- */
+        #msg-section { display: none; opacity: 0; transform: translateY(40px); transition: all 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .message-card {
+            background: rgba(255, 255, 255, 0.95); padding: 50px 40px; border-radius: 40px;
+            box-shadow: 0 20px 40px rgba(255, 133, 162, 0.15); border: 1px solid rgba(255, 183, 197, 0.3);
+        }
+        .letter-content {
+            font-size: 1.25rem; color: var(--text-dark); line-height: 1.8; font-style: italic;
+            text-align: left; margin: 20px 0;
+        }
+        .letter-content b { color: var(--primary-pink); }
+        .signature { margin-top: 35px; font-size: 1.2rem; color: var(--primary-pink); text-align: right; }
+
+        .hint { color: #b2bec3; font-size: 0.9rem; margin-top: 20px; font-family: sans-serif; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="cake-section">
+            <h1 class="main-title">Happy Birthday</h1>
+            <span class="date-text">08 . 05 . 2005</span>
+            <div class="cake" onclick="revealMessage()">
+                <div class="candle"><div class="flame"></div></div>
+                <div class="layer layer-top"></div>
+                <div class="layer"></div>
+            </div>
+            <p class="hint">Click the cake to make a wish, Sama...</p>
+        </div>
+
+        <div id="msg-section">
+            <div class="message-card">
+                <h2 style="color: var(--primary-pink); margin-top:0;">Happy Birthday, <b>Sama</b></h2>
+                <div class="letter-content">
+                    From the moment we met, something in my life shifted — like the universe quietly guiding me toward someone meant for me. <br><br>
+                    You brought warmth into the parts of me I didn't even know were cold, and you expanded my days with a dimension I can only call my own. <br><br>
+                    ❤️
+                </div>
+                <div class="signature">
+                    Your Best <b>Girlfriend</b>, <b>Sama</b>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function revealMessage() {
+            const cakeSec = document.getElementById('cake-section');
+            cakeSec.style.opacity = '0';
+            cakeSec.style.transform = 'scale(0.8)';
+            
+            setTimeout(() => {
+                cakeSec.style.display = 'none';
+                
+                const msgSec = document.getElementById('msg-section');
+                msgSec.style.display = 'block';
+                setTimeout(() => {
+                    msgSec.style.opacity = '1';
+                    msgSec.style.transform = 'translateY(0)';
+                }, 50);
+
+                launchConfetti();
+            }, 800);
+        }
+
+        function launchConfetti() {
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+              return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+              var timeLeft = animationEnd - Date.now();
+              if (timeLeft <= 0) { return clearInterval(interval); }
+              var particleCount = 50 * (timeLeft / duration);
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+    </script>
+</body>
+</html>
